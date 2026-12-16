@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-950: #060913;
+  --color-midnight-900: #0B1120;
+  --color-midnight-800: #131B2E;
+  --color-midnight-700: #1C2541;
+  --color-ivory-50: #FDFBF7;
+  --color-ivory-100: #F8F4EC;
+  --color-ivory-200: #ECE5D8;
+  --color-blush-100: #FAF0F0;
+  --color-blush-200: #F3D8D8;
+  --color-blush-300: #E9C5C8;
+  --color-blush-400: #DCA4AA;
+  --color-champagne-100: #F5ECD7;
+  --color-champagne-200: #E5D2AA;
+  --color-champagne-300: #D9C08C;
+  --color-champagne-400: #C6A462;
+  --color-champagne-500: #A98643;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-hand: "Dancing Script", cursive;
+  --font-signature: "Pinyon Script", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B1120;
+    color: #FDFBF7;
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0B1120;
+    color: #FDFBF7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(217, 192, 140, 0.3);
+    color: #FDFBF7;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C6A462, #E9C5C8, #C6A462);
+  border-radius: 9999px;
+}
+
+/* Paper Parchment Styling for Love Letter */
+.letter-parchment {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.96), rgba(248, 244, 236, 0.95) 55%, rgba(243, 216, 216, 0.25) 100%),
+    linear-gradient(135deg, #FDFBF7 0%, #F7F1E6 50%, #FDFBF7 100%);
+  box-shadow:
+    0 24px 70px -12px rgba(6, 9, 19, 0.75),
+    0 0 0 1px rgba(217, 192, 140, 0.38),
+    inset 0 0 60px rgba(217, 192, 140, 0.14);
+}
+
+/* Subtle lined rule for handwritten letter */
+.letter-lined {
+  background-image: linear-gradient(to bottom, transparent 35px, rgba(198, 164, 98, 0.14) 36px);
+  background-size: 100% 36px;
+}
+
+/* Moonlight Aura */
+.moon-glow {
+  box-shadow:
+    0 0 40px rgba(253, 251, 247, 0.35),
+    0 0 90px rgba(217, 192, 140, 0.18),
+    0 0 160px rgba(233, 197, 200, 0.12);
+}
+
+.gold-glow {
+  box-shadow: 0 0 28px rgba(217, 192, 140, 0.35);
+}
+
+/* Glass Card */
+.glass-midnight {
+  background: linear-gradient(145deg, rgba(19, 27, 46, 0.72), rgba(11, 17, 32, 0.85));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(217, 192, 140, 0.18);
+}
+
+/* Star Twinkle */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Gentle Float */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Falling White Lily Petals */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift, 80px), 112vh, 0) rotate(var(--rot, 360deg)) rotateX(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--duration, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Wax seal subtle pulse */
+@keyframes waxPulse {
+  0%, 100% {
+    box-shadow: 0 4px 18px rgba(176, 98, 108, 0.4), 0 0 0 0 rgba(217, 192, 140, 0.45);
+  }
+  50% {
+    box-shadow: 0 4px 22px rgba(176, 98, 108, 0.55), 0 0 0 12px rgba(217, 192, 140, 0);
+  }
+}
+
+.animate-wax-pulse {
+  animation: waxPulse 3s ease-in-out infinite;
+}
